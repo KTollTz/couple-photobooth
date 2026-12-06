@@ -5,7 +5,7 @@ import { createStrip } from './strip.js';
 import { createEditor, swatchRow, syncSwatches } from './editor.js';
 import { stickerSvg } from './stickers.js';
 import {
-  openCamera, createVideo, waitForVideo, startPreview, grabFrame, frameFromFile, frameFromDataUrl,
+  openCamera, createVideo, waitForVideo, startPreview, grabFrame, frameFromFile, frameFromDataUrl, canTorch, setTorch,
 } from './camera.js';
 
 /* ------------------------------------------------------------------ *
@@ -146,7 +146,40 @@ $('#panel').append(editor.panel);
  *  Camera session
  * ------------------------------------------------------------------ */
 let stream = null, video = null, stopPreview = null;
+
+/* Flash: the phone's torch if it has one, otherwise a warm-white glow around the screen. */
+const screenLight = el('div', 'screenlight');
+screenLight.setAttribute('aria-hidden', 'true');
+document.body.append(screenLight);
+let flashOn = localStorage.getItem('half.flash') === '1';
+let torchOn = false;
+function flashButton() {
+  const b = el('button', 'flashbtn');
+  b.type = 'button';
+  const sync = () => {
+    b.setAttribute('aria-pressed', String(flashOn));
+    b.textContent = t(flashOn ? 'flashOn' : 'flashOff');
+  };
+  b.addEventListener('click', () => {
+    flashOn = !flashOn;
+    localStorage.setItem('half.flash', flashOn ? '1' : '0');
+    sync();
+  });
+  sync();
+  return b;
+}
+async function lightOn() {
+  if (!flashOn) return;
+  if (stream && canTorch(stream) && (await setTorch(stream, true))) { torchOn = true; return; }
+  screenLight.classList.add('on');
+}
+function lightOff() {
+  screenLight.classList.remove('on');
+  if (torchOn) { torchOn = false; if (stream) setTorch(stream, false); }
+}
+
 function stopCamera() {
+  lightOff();
   stopPreview?.();
   stopPreview = null;
   strip.detachLive();
@@ -253,7 +286,9 @@ function ready(side) {
   strip.activate(0);
   ui.status('');
   if (side === 'a') {
-    ui.extra(el('p', 'caption', t('colorLabel')), swatchRow(look.theme.id, (id) => applyTheme(id)));
+    ui.extra(el('p', 'caption', t('colorLabel')), swatchRow(look.theme.id, (id) => applyTheme(id)), flashButton());
+  } else {
+    ui.extra(flashButton());
   }
   ui.actions([{ label: t('go'), onClick: () => runShots(side) }]);
 }
@@ -263,6 +298,7 @@ async function runShots(side) {
   ui.extra();
   const captured = [];
   await waitForVideo(video);
+  await lightOn(); // stays on for all four shots so the exposure settles once
   for (let i = 0; i < FRAMES; i++) {
     strip.activate(i);
     strip.cells[i].el.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -279,6 +315,7 @@ async function runShots(side) {
     await sleep(700);
   }
   strip.activate(-1);
+  lightOff();
   review(side, captured);
 }
 

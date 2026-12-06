@@ -16,6 +16,7 @@ const STR = {
     camBlocked: 'We couldn’t open your camera. Allow camera access in your browser, or upload photos instead.',
     camInsecure: 'The camera only works on a secure (https) page. You can upload photos instead.',
     go: 'Start',
+    flashOn: 'Flash: on', flashOff: 'Flash: off',
     tryAgain: 'Try again',
     shot: 'Shot {n} of {m}',
     reading: 'Reading your photos…',

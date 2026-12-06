@@ -230,6 +230,30 @@ h1 {
 }
 .swatch[aria-pressed="true"] i { opacity: 1; }
 
+/* ---------- flash ---------- */
+.flashbtn {
+  margin-top: 18px;
+  min-height: 44px;
+  padding: 0 16px;
+  font: 700 11px/1 var(--mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--high);
+  background: transparent;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: background-color .25s var(--ease), color .25s var(--ease);
+}
+.flashbtn[aria-pressed="true"] { background: var(--high); color: var(--shadow); border-color: var(--high); }
+.screenlight { /* soft warm-white ring around the screen; the live preview stays visible in the middle */
+  position: fixed; inset: 0; z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(255, 246, 232, .95) 92%);
+}
+.screenlight.on { opacity: 1; }
+
 /* ---------- buttons ---------- */
 .actions {
   position: fixed;

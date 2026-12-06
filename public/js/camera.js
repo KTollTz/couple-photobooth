@@ -14,6 +14,17 @@ export async function openCamera() {
   });
 }
 
+/** Real torch: only some Android back cameras have one. Front cameras almost never do. */
+export const canTorch = (stream) => Boolean(stream?.getVideoTracks()[0]?.getCapabilities?.().torch);
+export async function setTorch(stream, on) {
+  try {
+    await stream.getVideoTracks()[0].applyConstraints({ advanced: [{ torch: on }] });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** A video element that is in the DOM (iOS needs that) but invisible. */
 export function createVideo(stream) {
   const v = document.createElement('video');
