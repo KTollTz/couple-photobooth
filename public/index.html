@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Half &amp; Half — a photobooth for two, miles apart</title>
+  <meta name="description" content="Take your half of the photobooth strip, send the link, and let them take theirs. Pick your colour, decorate, save.">
+  <meta name="theme-color" content="#0b2260">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Half &amp; Half">
+  <meta property="og:description" content="Your half is waiting. Take yours and complete the strip.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2260'/%3E%3Cpath d='M16 6a10 10 0 0 0 0 20z' fill='%23e3ecfb'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23e3ecfb' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/pinyon-script-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/courier-prime-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- The interface is English only. These are for Thai text typed into a caption: the browser
+       downloads them only when Thai characters are actually on the page. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="flora" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="./">Half &amp; Half</a>
+  </header>
+
+  <main class="stage" id="stage" data-view="">
+    <section class="head">
+      <h1 id="h"></h1>
+      <p id="p" class="lede"></p>
+      <div id="extra"></div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="strip-wrap">
+      <div class="strip" id="strip" aria-label="Photo strip"></div>
+    </section>
+
+    <aside class="side" id="panel"></aside>
+
+    <div class="actions" id="actions"></div>
+  </main>
+
+  <noscript><p style="padding:24px">This page needs JavaScript and a camera.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

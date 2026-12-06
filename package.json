@@ -1,0 +1,17 @@
+{
+  "name": "half-and-half",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Long-distance photobooth: each person takes their half, the strip comes together.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
